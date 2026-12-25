@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+playground/dist/
+playground/unpackage/
+docs/.vitepress/cache/
+docs/.vitepress/dist/

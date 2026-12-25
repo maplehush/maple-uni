@@ -1,0 +1,99 @@
+/* ==========================================================================
+ * Maple Uni · Design Tokens (Light / Dark)
+ * Prefix: --m-* | Primary: #1677ff
+ * ========================================================================== */
+
+:root,
+page,
+.m-theme-light {
+  /* 1. Brand & Semantic Colors */
+  --m-primary-color: #1677ff;
+  --m-primary-rgb: 22 119 255;
+  --m-primary-color-hover: #4096ff;
+  --m-primary-color-active: #0958d9;
+  --m-primary-color-light: rgb(var(--m-primary-rgb) / 10%);
+  --m-primary-color-border: rgb(var(--m-primary-rgb) / 35%);
+  --m-success-color: #16a34a;
+  --m-success-rgb: 22 163 74;
+  --m-success-color-light: rgb(var(--m-success-rgb) / 10%);
+  --m-warning-color: #d97706;
+  --m-warning-rgb: 217 119 6;
+  --m-warning-color-light: rgb(var(--m-warning-rgb) / 10%);
+  --m-danger-color: #ef4444;
+  --m-danger-rgb: 239 68 68;
+  --m-danger-color-light: rgb(var(--m-danger-rgb) / 10%);
+
+  /* 2. Neutral Surfaces */
+  --m-bg-color-page: #f5f6f8;
+  --m-bg-color-container: #fff;
+  --m-bg-color-secondarycontainer: #f3f4f6;
+  --m-bg-color-component: #e5e7eb;
+  --m-bg-color-component-disabled: #f0f1f3;
+
+  /* 3. Typography Colors */
+  --m-text-color-primary: #18181b;
+  --m-text-color-secondary: #52525b;
+  --m-text-color-placeholder: #a1a1aa;
+  --m-text-color-disabled: #b4b6bd;
+  --m-text-color-anti: #fff;
+
+  /* 4. Borders */
+  --m-border-level-1-color: #e4e4e7;
+  --m-border-level-2-color: #d4d4d8;
+
+  /* 5. Radii (Capsule-first) */
+  --m-radius-small: 12rpx;
+  --m-radius-default: 16rpx;
+  --m-radius-large: 24rpx;
+  --m-radius-round: 9999rpx;
+
+  /* 6. Font Sizes & Spacing */
+  --m-font-size-xs: 22rpx;
+  --m-font-size-s: 24rpx;
+  --m-font-size-base: 28rpx;
+  --m-font-size-m: 32rpx;
+  --m-font-size-l: 36rpx;
+  --m-spacer-xs: 8rpx;
+  --m-spacer-s: 16rpx;
+  --m-spacer-base: 24rpx;
+  --m-spacer-l: 32rpx;
+
+  /* 7. Z-Index & Motion */
+  --m-z-navbar: 100;
+  --m-z-overlay: 1000;
+  --m-z-popup: 1100;
+  --m-z-toast: 1500;
+  --m-duration-fast: 160ms;
+  --m-duration-base: 240ms;
+  --m-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m-theme-dark {
+  --m-primary-color: #3b82f6;
+  --m-primary-rgb: 59 130 246;
+  --m-primary-color-hover: #60a5fa;
+  --m-primary-color-active: #2563eb;
+  --m-primary-color-light: rgb(var(--m-primary-rgb) / 16%);
+  --m-primary-color-border: rgb(var(--m-primary-rgb) / 42%);
+  --m-success-color: #22c55e;
+  --m-success-rgb: 34 197 94;
+  --m-success-color-light: rgb(var(--m-success-rgb) / 16%);
+  --m-warning-color: #f59e0b;
+  --m-warning-rgb: 245 158 11;
+  --m-warning-color-light: rgb(var(--m-warning-rgb) / 16%);
+  --m-danger-color: #f87171;
+  --m-danger-rgb: 248 113 113;
+  --m-danger-color-light: rgb(var(--m-danger-rgb) / 16%);
+  --m-bg-color-page: #0f1115;
+  --m-bg-color-container: #181a20;
+  --m-bg-color-secondarycontainer: #22252e;
+  --m-bg-color-component: #323642;
+  --m-bg-color-component-disabled: #232630;
+  --m-text-color-primary: #f4f4f5;
+  --m-text-color-secondary: #a1a1aa;
+  --m-text-color-placeholder: #71717a;
+  --m-text-color-disabled: #525866;
+  --m-text-color-anti: #fff;
+  --m-border-level-1-color: #2a2e38;
+  --m-border-level-2-color: #3a3f4c;
+}

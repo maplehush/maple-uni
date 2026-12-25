@@ -1,0 +1,29 @@
+{
+  "name": "maple-uni",
+  "version": "0.1.0",
+  "description": "Lightweight, design-consistent Vue 3 UI library for WeChat & Alipay mini-programs (Uni-app).",
+  "type": "module",
+  "main": "index.ts",
+  "types": "index.ts",
+  "files": [
+    "components",
+    "common",
+    "styles",
+    "index.ts"
+  ],
+  "keywords": [
+    "uni-app",
+    "uniapp",
+    "vue3",
+    "mp-weixin",
+    "mp-alipay",
+    "miniprogram",
+    "ui",
+    "components",
+    "maple-uni"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "maple-uni-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev:wx": "pnpm --filter playground dev:mp-weixin",
+    "dev:alipay": "pnpm --filter playground dev:mp-alipay",
+    "build:wx": "pnpm --filter playground build:mp-weixin",
+    "build:alipay": "pnpm --filter playground build:mp-alipay",
+    "build:icons": "node scripts/build-icons.mjs",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "stylelint": "stylelint \"packages/**/*.{scss,vue}\" \"playground/src/**/*.{scss,vue}\"",
+    "stylelint:fix": "stylelint \"packages/**/*.{scss,vue}\" \"playground/src/**/*.{scss,vue}\" --fix",
+    "format": "prettier --write \"packages/**/*.{ts,vue,scss,json}\" \"playground/src/**/*.{ts,vue,scss,json}\" \"scripts/**/*.mjs\"",
+    "format:check": "prettier --check \"packages/**/*.{ts,vue,scss,json}\" \"playground/src/**/*.{ts,vue,scss,json}\" \"scripts/**/*.mjs\"",
+    "check": "pnpm typecheck && pnpm lint && pnpm stylelint && pnpm format:check"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "^3.4.8",
+    "@eslint/js": "^9.18.0",
+    "eslint": "^9.18.0",
+    "eslint-plugin-vue": "^9.32.0",
+    "fonteditor-core": "^2.6.3",
+    "globals": "^15.14.0",
+    "lucide-static": "^1.94.0",
+    "postcss-html": "^1.8.0",
+    "prettier": "^3.4.2",
+    "sass": "^1.83.0",
+    "stylelint": "^16.14.0",
+    "stylelint-config-recommended-vue": "^1.6.0",
+    "stylelint-config-standard-scss": "^14.0.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.22.0",
+    "vue-eslint-parser": "^9.4.3",
+    "vue-tsc": "^2.2.0"
+  }
+}
