@@ -5,3 +5,4 @@ playground/dist/
 playground/unpackage/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
+/maple-uni-*.tgz

@@ -51,5 +51,18 @@
         "./utils/index.ts"
       ]
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maplehush/maple-uni.git",
+    "directory": "packages/maple-uni"
+  },
+  "homepage": "https://github.com/maplehush/maple-uni#readme",
+  "bugs": {
+    "url": "https://github.com/maplehush/maple-uni/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

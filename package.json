@@ -23,7 +23,10 @@
     "docs:preview": "pnpm --dir docs preview",
     "docs:verify": "pnpm docs:sync && node docs/scripts/verify-docs.mjs --complete",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "pack:lib": "npm pack ./packages/maple-uni --pack-destination .",
+    "pack:check": "npm pack ./packages/maple-uni --dry-run",
+    "publish:lib": "pnpm check && pnpm test && pnpm pack:lib && node scripts/publish-lib.mjs"
   },
   "devDependencies": {
     "@dcloudio/types": "^3.4.8",
