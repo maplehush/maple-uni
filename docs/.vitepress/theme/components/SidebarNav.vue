@@ -51,6 +51,7 @@ const guides = [
   { path: '/guide/getting-started', title: '快速开始' },
   { path: '/guide/theming', title: '主题定制' },
   { path: '/guide/icons', title: '图标指南' },
+  { path: '/guide/utils', title: '工具函数与 Composables' },
   { path: '/guide/platform', title: '平台适配' },
 ];
 const categories = computed(() => {

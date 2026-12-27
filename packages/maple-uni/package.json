@@ -3,13 +3,14 @@
   "version": "0.1.0",
   "description": "Lightweight, design-consistent Vue 3 UI library for WeChat & Alipay mini-programs (Uni-app).",
   "type": "module",
-  "main": "index.ts",
-  "types": "index.ts",
+  "main": "./index.ts",
+  "types": "./index.ts",
   "files": [
     "components",
     "common",
     "styles",
-    "index.ts"
+    "index.ts",
+    "utils"
   ],
   "keywords": [
     "uni-app",
@@ -25,5 +26,30 @@
   "license": "MIT",
   "peerDependencies": {
     "vue": "^3.4.0"
+  },
+  "module": "./index.ts",
+  "sideEffects": [
+    "**/*.scss",
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.ts",
+      "import": "./index.ts"
+    },
+    "./utils": {
+      "types": "./utils/index.ts",
+      "import": "./utils/index.ts"
+    },
+    "./styles/*": "./styles/*",
+    "./components/*": "./components/*",
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "utils": [
+        "./utils/index.ts"
+      ]
+    }
   }
 }
