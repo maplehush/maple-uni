@@ -16,7 +16,12 @@
     "stylelint:fix": "stylelint \"packages/**/*.{scss,vue}\" \"playground/src/**/*.{scss,vue}\" --fix",
     "format": "prettier --write \"packages/**/*.{ts,vue,scss,json}\" \"playground/src/**/*.{ts,vue,scss,json}\" \"scripts/**/*.mjs\"",
     "format:check": "prettier --check \"packages/**/*.{ts,vue,scss,json}\" \"playground/src/**/*.{ts,vue,scss,json}\" \"scripts/**/*.mjs\"",
-    "check": "pnpm typecheck && pnpm lint && pnpm stylelint && pnpm format:check"
+    "check": "pnpm typecheck && pnpm lint && pnpm stylelint && pnpm format:check",
+    "docs:sync": "node docs/scripts/sync-catalog.mjs",
+    "docs:dev": "pnpm docs:sync && pnpm --dir docs dev",
+    "docs:build": "pnpm docs:sync && pnpm --dir docs build",
+    "docs:preview": "pnpm --dir docs preview",
+    "docs:verify": "pnpm docs:sync && node docs/scripts/verify-docs.mjs --complete"
   },
   "devDependencies": {
     "@dcloudio/types": "^3.4.8",

@@ -8,6 +8,7 @@ onLaunch(() => {
 
 <style lang="scss">
 @use 'maple-uni/styles/tokens';
+@use 'maple-uni/styles/motion';
 
 page {
   background-color: var(--m-bg-color-page);

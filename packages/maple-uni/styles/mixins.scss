@@ -26,3 +26,21 @@
     border: none;
   }
 }
+
+/* stylelint-disable property-no-vendor-prefix -- 保留小程序 WebView 的 WebKit Mask 兼容声明 */
+// 统一矢量圆角对勾（m-checkbox 与 m-radio 共用，自动继承 currentcolor）
+@mixin m-check-mask($size: 26rpx) {
+  display: inline-block;
+  width: $size;
+  height: $size;
+  background-color: currentcolor;
+  -webkit-mask-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTUgMTIuNWw0LjUgNC41TDE5IDcuNSIvPjwvc3ZnPg==');
+  mask-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTUgMTIuNWw0LjUgNC41TDE5IDcuNSIvPjwvc3ZnPg==');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+/* stylelint-enable property-no-vendor-prefix */

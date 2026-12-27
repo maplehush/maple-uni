@@ -9,8 +9,85 @@
     {
       "path": "pages/index/index",
       "style": {
-        "navigationBarTitleText": "Maple Uni"
+        "navigationStyle": "custom"
       }
+    },
+    {
+      "path": "pages/category/index",
+      "style": {
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "pages-demo",
+      "pages": [
+        {
+          "path": "basic/index",
+          "style": {
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "navigation/index",
+          "style": {
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "form/index",
+          "style": {
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "display/index",
+          "style": {
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "feedback/index",
+          "style": {
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "status/index",
+          "style": {
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "display/paging-scenes/full-viewport",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "全屏三段式"
+          }
+        },
+        {
+          "path": "display/paging-scenes/multi-tab",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "多 Tab 独立滚动"
+          }
+        },
+        {
+          "path": "display/paging-scenes/seven-states",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "七态演练"
+          }
+        },
+        {
+          "path": "display/paging-scenes/glass-header",
+          "style": {
+            "navigationStyle": "custom",
+            "navigationBarTitleText": "毛玻璃透底顶栏"
+          }
+        }
+      ]
     }
   ],
   "globalStyle": {

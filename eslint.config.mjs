@@ -33,6 +33,7 @@ export default [
         ...globals.browser,
         ...globals.node,
         uni: 'readonly',
+        getCurrentPages: 'readonly',
         wx: 'readonly',
         my: 'readonly',
       },
