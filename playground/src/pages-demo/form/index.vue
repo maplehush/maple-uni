@@ -133,16 +133,15 @@
           custom-style="border-radius: 24rpx;"
         >
           <template #suffix>
-            <m-link
-              :content="countdownRunning ? `${countdownSeconds}s 后重新获取` : '获取验证码'"
-              :disabled="countdownRunning"
-              @click="sendCode"
-            />
+            <text :class="['demo-sms-btn', { 'is-disabled': countdownRunning }]" @tap.stop="sendCode">
+              {{ countdownRunning ? `${countdownSeconds}s 后重试` : '获取验证码' }}
+            </text>
           </template>
         </m-input>
       </DemoBlock>
       <DemoBlock title="一键清除" index="04">
         <m-input v-model="inputClearVal" label="昵称" placeholder="输入后右侧显示清除钮" :clearable="true" />
+        <m-input default-value="Maple Uni" label="非受控" clearable clear-trigger="focus" />
       </DemoBlock>
 
       <DemoBlock title="密码显隐" index="05">
@@ -189,12 +188,7 @@
       </DemoBlock>
 
       <DemoBlock title="右侧操作按钮" index="03">
-        <m-search
-          v-model="searchActionVal"
-          placeholder="聚焦或输入后显示取消"
-          action="取消"
-          @action-click="searchActionVal = ''"
-        />
+        <m-search v-model="searchActionVal" placeholder="输入文字后滑出取消按钮" action="取消" clear-on-cancel />
         <m-search v-model="searchAlwaysVal" placeholder="右侧按钮常驻显示" action="搜索" action-trigger="always" />
       </DemoBlock>
     </template>
@@ -210,9 +204,9 @@
 
       <DemoBlock title="开关尺寸" index="02">
         <view class="demo-row">
-          <m-switch :model-value="true" size="small" />
-          <m-switch :model-value="true" size="medium" />
-          <m-switch :model-value="true" size="large" />
+          <m-switch v-model="sizeSmall" size="small" />
+          <m-switch v-model="sizeMedium" size="medium" />
+          <m-switch v-model="sizeLarge" size="large" />
         </view>
       </DemoBlock>
 
@@ -232,8 +226,8 @@
 
       <DemoBlock title="自定义激活色" index="05">
         <view class="demo-row">
-          <m-switch v-model="switchCustom" active-color="#16a34a" />
-          <m-switch v-model="switchCustom" active-color="#fa541c" />
+          <m-switch v-model="greenVal" active-color="#059669" />
+          <m-switch v-model="orangeVal" active-color="#fa541c" />
         </view>
       </DemoBlock>
     </template>
@@ -323,6 +317,50 @@
 
       <DemoBlock title="禁用状态" index="04">
         <m-stepper :model-value="2" :disabled="true" />
+      </DemoBlock>
+
+      <!-- 05 视觉形态：三段连体 & 圆形按钮 -->
+      <DemoBlock title="视觉形态" index="05">
+        <view class="demo-col-gap">
+          <view class="demo-inline">
+            <text class="demo-sub-label">三段连体</text>
+            <m-stepper v-model="joinedVal" variant="joined" />
+          </view>
+          <view class="demo-inline">
+            <text class="demo-sub-label">圆形按钮</text>
+            <m-stepper v-model="roundVal" variant="round" />
+          </view>
+        </view>
+      </DemoBlock>
+
+      <!-- 06 小数步长与精度 -->
+      <DemoBlock title="小数步长（步长 0.5，保留 1 位小数）" index="06">
+        <m-stepper v-model="decimalVal" :step="0.5" :decimal-length="1" :min="0" :max="10" />
+      </DemoBlock>
+
+      <!-- 07 尺寸规格 -->
+      <DemoBlock title="尺寸规格" index="07">
+        <view class="demo-row">
+          <m-stepper v-model="smVal" size="small" />
+          <m-stepper v-model="mdVal" size="medium" />
+          <m-stepper v-model="lgVal" size="large" />
+        </view>
+      </DemoBlock>
+
+      <!-- 08 自定义配色（购物车主色场景） -->
+      <DemoBlock title="自定义配色" index="08">
+        <view class="demo-row">
+          <m-stepper
+            v-model="themeVal"
+            variant="round"
+            custom-style="--m-stepper-plus-bg: var(--m-primary-color); --m-stepper-plus-color: #ffffff;"
+          />
+          <m-stepper
+            v-model="orangeStepVal"
+            variant="joined"
+            custom-style="--m-stepper-border-color: #fa541c; --m-stepper-btn-color: #fa541c;"
+          />
+        </view>
       </DemoBlock>
     </template>
 
@@ -551,7 +589,7 @@ import type { MUploadFile } from 'maple-uni';
 import { onLoad } from '@dcloudio/uni-app';
 import type { MCheckboxValue, MFormExpose, MFormRules, MPickerOption, MRadioValue, MToastTheme } from 'maple-uni';
 import { computed, reactive, ref } from 'vue';
-import { useCountdown } from 'maple-uni';
+import { useCountdown } from 'maple-uni/utils';
 import DemoBlock from '../../components/DemoBlock.vue';
 import DemoPage from '../../components/DemoPage.vue';
 import { findComponentMeta } from '../../registry';
@@ -682,6 +720,14 @@ const switchVal = ref(true);
 const checkList = ref<MCheckboxValue[]>(['wx']);
 const radioVal = ref<MRadioValue>('a');
 const stepVal = ref(2);
+const joinedVal = ref(1);
+const roundVal = ref(1);
+const decimalVal = ref(1);
+const smVal = ref(1);
+const mdVal = ref(1);
+const lgVal = ref(1);
+const themeVal = ref(1);
+const orangeStepVal = ref(1);
 const sliderVal = ref(60);
 const rateVal = ref(4.5);
 
@@ -816,7 +862,11 @@ function onCascaderTabFinish(payload: { options: MCascaderOption[] }) {
 function onCascaderStepFinish(payload: { options: MCascaderOption[] }) {
   cascaderStepLabel.value = payload.options.map((option) => option.label).join(' / ');
 }
-const switchCustom = ref(true);
+const sizeSmall = ref(true);
+const sizeMedium = ref(true);
+const sizeLarge = ref(true);
+const greenVal = ref(true);
+const orangeVal = ref(true);
 const inputClearVal = ref('Maple Uni');
 const remarkCountVal = ref('');
 const remarkAutoVal = ref('');
@@ -837,6 +887,33 @@ const rateHalfVal = ref(3.5);
   flex-wrap: wrap;
   align-items: center;
   gap: 20rpx;
+}
+
+.demo-col-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.demo-inline {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.demo-sub-label {
+  font-size: 26rpx;
+  color: var(--m-text-color-secondary);
+}
+
+.demo-sms-btn {
+  padding: 12rpx 0 12rpx 12rpx;
+  color: var(--m-primary-color);
+  white-space: nowrap;
+
+  &.is-disabled {
+    color: var(--m-text-color-disabled);
+  }
 }
 
 .demo-tip {

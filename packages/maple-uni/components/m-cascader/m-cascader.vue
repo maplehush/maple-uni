@@ -217,7 +217,7 @@ function onClose() {
   }
 
   &__steps {
-    padding: 12rpx 32rpx 24rpx;
+    padding: 16rpx 32rpx 12rpx;
     border-bottom: 1rpx solid var(--m-border-level-1-color);
     display: flex;
     flex-direction: column;
@@ -228,27 +228,24 @@ function onClose() {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 20rpx;
-    padding-bottom: 28rpx;
+    height: 68rpx;
+    padding-left: 36rpx;
     font-size: 28rpx;
     color: var(--m-text-color-primary);
 
-    &::after {
+    &::before {
       content: '';
       position: absolute;
-      left: 8rpx;
-      top: 26rpx;
-      bottom: 4rpx;
+      left: 7rpx;
+      top: 34rpx;
+      bottom: -34rpx;
       width: 2rpx;
-      background-color: rgb(var(--m-primary-rgb) / 32%);
+      background-color: var(--m-primary-color);
+      z-index: 1;
     }
 
-    &:last-child {
-      padding-bottom: 0;
-
-      &::after {
-        display: none;
-      }
+    &:last-child::before {
+      display: none;
     }
 
     &--active {
@@ -257,14 +254,23 @@ function onClose() {
     }
   }
 
+  &__step-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   &__step-dot {
-    position: relative;
-    z-index: 1;
-    width: 18rpx;
-    height: 18rpx;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 16rpx;
+    height: 16rpx;
     border-radius: 50%;
     border: 4rpx solid var(--m-primary-color);
-    background-color: var(--m-bg-color-container);
+    background-color: var(--m-bg-color-container, #fff);
     box-sizing: border-box;
 
     &--filled {

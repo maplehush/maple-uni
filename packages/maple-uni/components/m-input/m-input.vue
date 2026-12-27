@@ -10,7 +10,7 @@
           'm-input--disabled': disabled,
         },
       ]"
-      @touchstart="onControlTouchStart"
+      @touchstart="onFieldTouchStart"
     >
       <view v-if="label" class="m-input__label" :style="labelStyle">
         <text v-if="required" class="m-input__required">*</text>
@@ -20,8 +20,9 @@
       <slot name="prefix" />
 
       <input
+        v-if="inputMounted"
         class="m-input__control"
-        :value="String(modelValue ?? '')"
+        :value="innerValue"
         :type="nativeType"
         :password="password && !passwordVisible"
         :placeholder="placeholder"
@@ -36,19 +37,20 @@
       />
 
       <view
-        v-if="clearable && !disabled && !readonly && String(modelValue ?? '').length > 0"
-        class="m-input__action"
-        @touchstart.stop
-        @click.stop="onClear"
+        v-if="showClear"
+        class="m-input__action m-input__action--clear"
+        data-eventsync="true"
+        aria-label="清除输入"
+        @touchstart="onActionTouchStart"
+        @tap.stop="onClear"
       >
-        <m-icon name="circle-x" size="32rpx" color="var(--m-text-color-placeholder)" />
       </view>
 
-      <view v-if="password" class="m-input__action" @touchstart.stop @click.stop="onPasswordToggle">
+      <view v-if="password" class="m-input__action" @touchstart="onActionTouchStart" @click.stop="onPasswordToggle">
         <m-icon :name="passwordVisible ? 'eye' : 'eye-off'" size="34rpx" color="var(--m-text-color-secondary)" />
       </view>
 
-      <view v-if="$slots.suffix" class="m-input__suffix" @touchstart.stop><slot name="suffix" /></view>
+      <view v-if="$slots.suffix" class="m-input__suffix" @touchstart="onActionTouchStart"><slot name="suffix" /></view>
     </view>
 
     <text v-if="errorMessage" class="m-input__error">{{ errorMessage }}</text>
@@ -68,12 +70,15 @@ export default {
 
 <script setup lang="ts">
 import { computed, type CSSProperties, ref } from 'vue';
+import { useNativeInputActions } from '../../common/composables/useNativeInputActions';
 import { useOptimisticFocus } from '../../common/composables/useOptimisticFocus';
 import { addUnit, styleToString } from '../../common/utils/unit';
+import { useVModel } from '../../common/composables/useVModel';
 import MIcon from '../m-icon/m-icon.vue';
 
 export interface MInputProps {
   modelValue?: string | number;
+  defaultValue?: string | number;
   label?: string;
   labelWidth?: string | number;
   placeholder?: string;
@@ -81,6 +86,7 @@ export interface MInputProps {
   variant?: 'outlined' | 'filled' | 'underlined' | 'borderless';
   password?: boolean;
   clearable?: boolean;
+  clearTrigger?: 'always' | 'focus';
   disabled?: boolean;
   readonly?: boolean;
   required?: boolean;
@@ -92,7 +98,8 @@ export interface MInputProps {
 }
 
 const props = withDefaults(defineProps<MInputProps>(), {
-  modelValue: '',
+  modelValue: undefined,
+  defaultValue: '',
   label: '',
   labelWidth: '148rpx',
   placeholder: '请输入',
@@ -100,6 +107,7 @@ const props = withDefaults(defineProps<MInputProps>(), {
   variant: 'outlined',
   password: false,
   clearable: false,
+  clearTrigger: 'always',
   disabled: false,
   readonly: false,
   required: false,
@@ -113,20 +121,41 @@ const props = withDefaults(defineProps<MInputProps>(), {
 const emit = defineEmits<{
   'update:modelValue': [value: string];
   change: [value: string];
+  input: [value: string];
   clear: [];
   focus: [event: unknown];
   blur: [event: unknown];
   confirm: [value: string];
 }>();
 
+const innerValue = useVModel<string>(
+  () => (props.modelValue === undefined ? undefined : String(props.modelValue)),
+  String(props.defaultValue),
+  (value) => {
+    emit('update:modelValue', value);
+    emit('change', value);
+    emit('input', value);
+  }
+);
+const { inputMounted, actionTouching, onActionTouchStart, endActionTouch, clearNativeValue } =
+  useNativeInputActions(innerValue);
 const {
   focused,
   onTouchStart: onControlTouchStart,
   onNativeFocus,
   onNativeBlur,
 } = useOptimisticFocus({
+  fallbackDelay: 800,
   disabled: () => props.disabled || props.readonly,
 });
+const showClear = computed(
+  () =>
+    props.clearable &&
+    !props.disabled &&
+    !props.readonly &&
+    innerValue.value.length > 0 &&
+    (props.clearTrigger !== 'focus' || focused.value || actionTouching.value)
+);
 const passwordVisible = ref(false);
 
 const nativeType = computed(() => (props.password ? 'text' : props.type));
@@ -136,8 +165,12 @@ const mergedStyle = computed(() => styleToString(props.customStyle));
 function onInput(event: unknown) {
   const detail = (event as { detail?: { value?: string } })?.detail;
   const val = detail?.value ?? '';
-  emit('update:modelValue', val);
-  emit('change', val);
+  innerValue.value = val;
+}
+
+function onFieldTouchStart() {
+  // 保留触摸冒泡供小程序合成 tap，同时跳过操作按钮的乐观聚焦。
+  if (!actionTouching.value) onControlTouchStart();
 }
 
 function onFocus(event: unknown) {
@@ -152,18 +185,18 @@ function onBlur(event: unknown) {
 
 function onConfirm(event: unknown) {
   const detail = (event as { detail?: { value?: string } })?.detail;
-  emit('confirm', detail?.value ?? String(props.modelValue ?? ''));
+  emit('confirm', detail?.value ?? innerValue.value);
 }
 
 function onPasswordToggle() {
+  endActionTouch();
   if (props.disabled || props.readonly) return;
   passwordVisible.value = !passwordVisible.value;
 }
 
 function onClear() {
   if (props.disabled || props.readonly) return;
-  emit('update:modelValue', '');
-  emit('change', '');
+  void clearNativeValue();
   emit('clear');
 }
 </script>
@@ -259,8 +292,24 @@ function onClear() {
   &__action {
     display: inline-flex;
     align-items: center;
-    padding: 8rpx 4rpx;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    width: 48rpx;
+    height: 48rpx;
     flex-shrink: 0;
+  }
+
+  &__action--clear::before {
+    content: '';
+    width: 30rpx;
+    height: 30rpx;
+    border-radius: 50%;
+    color: var(--m-bg-color-container);
+    background:
+      linear-gradient(45deg, transparent 44%, currentcolor 44% 56%, transparent 56%) center / 14rpx 14rpx no-repeat,
+      linear-gradient(-45deg, transparent 44%, currentcolor 44% 56%, transparent 56%) center / 14rpx 14rpx no-repeat,
+      var(--m-text-color-placeholder);
   }
 
   &__error {

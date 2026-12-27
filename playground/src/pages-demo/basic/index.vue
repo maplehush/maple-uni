@@ -238,15 +238,85 @@
     </template>
     <!-- Layout -->
     <template v-else-if="id === 'layout'">
-      <DemoBlock index="01" title="24 栅格与列间距（gutter=16）">
+      <!-- 01 基础 24 栅格 -->
+      <DemoBlock title="基础 24 栅格" index="01">
+        <m-row>
+          <m-col :span="24"><view class="col-box">span 24</view></m-col>
+        </m-row>
+        <m-row>
+          <m-col :span="12"><view class="col-box">span 12</view></m-col>
+          <m-col :span="12"><view class="col-box col-box--alt">span 12</view></m-col>
+        </m-row>
+        <m-row>
+          <m-col :span="8"><view class="col-box">span 8</view></m-col>
+          <m-col :span="8"><view class="col-box col-box--alt">span 8</view></m-col>
+          <m-col :span="8"><view class="col-box">span 8</view></m-col>
+        </m-row>
+        <m-row>
+          <m-col :span="6"><view class="col-box">6</view></m-col>
+          <m-col :span="6"><view class="col-box col-box--alt">6</view></m-col>
+          <m-col :span="6"><view class="col-box">6</view></m-col>
+          <m-col :span="6"><view class="col-box col-box--alt">6</view></m-col>
+        </m-row>
+      </DemoBlock>
+
+      <!-- 02 列间距（gutter） -->
+      <DemoBlock title="列间距（gutter=16 / 24）" index="02">
         <m-row :gutter="16">
           <m-col :span="8"><view class="col-box">span 8</view></m-col>
           <m-col :span="8"><view class="col-box col-box--alt">span 8</view></m-col>
           <m-col :span="8"><view class="col-box">span 8</view></m-col>
         </m-row>
+        <m-row :gutter="24">
+          <m-col :span="12"><view class="col-box">gutter 24</view></m-col>
+          <m-col :span="12"><view class="col-box col-box--alt">gutter 24</view></m-col>
+        </m-row>
+      </DemoBlock>
+
+      <!-- 03 列偏移（offset） -->
+      <DemoBlock title="列偏移（offset）" index="03">
         <m-row :gutter="16">
           <m-col :span="6"><view class="col-box">span 6</view></m-col>
           <m-col :span="12" :offset="6"><view class="col-box col-box--alt">span 12 / offset 6</view></m-col>
+        </m-row>
+        <m-row :gutter="16">
+          <m-col :span="12" :offset="6"><view class="col-box">居中偏移 offset 6</view></m-col>
+        </m-row>
+      </DemoBlock>
+
+      <!-- 04 Flex 水平对齐（justify） -->
+      <DemoBlock title="弹性对齐（justify / align）" index="04">
+        <m-row :gutter="12" justify="start">
+          <m-col :span="6"><view class="col-box">start</view></m-col>
+          <m-col :span="6"><view class="col-box col-box--alt">start</view></m-col>
+        </m-row>
+        <m-row :gutter="12" justify="center">
+          <m-col :span="6"><view class="col-box">center</view></m-col>
+          <m-col :span="6"><view class="col-box col-box--alt">center</view></m-col>
+        </m-row>
+        <m-row :gutter="12" justify="end">
+          <m-col :span="6"><view class="col-box">end</view></m-col>
+          <m-col :span="6"><view class="col-box col-box--alt">end</view></m-col>
+        </m-row>
+        <m-row :gutter="12" justify="space-between">
+          <m-col :span="6"><view class="col-box">between</view></m-col>
+          <m-col :span="6"><view class="col-box col-box--alt">between</view></m-col>
+        </m-row>
+        <m-row :gutter="12" align="center">
+          <m-col :span="8"><view class="col-box col-box--tall">垂直对齐</view></m-col>
+          <m-col :span="8"><view class="col-box col-box--alt">center</view></m-col>
+        </m-row>
+      </DemoBlock>
+
+      <!-- 05 混合比例（表单/卡片常见配比） -->
+      <DemoBlock title="常见混合比例" index="05">
+        <m-row :gutter="16">
+          <m-col :span="6"><view class="col-box">左侧 6</view></m-col>
+          <m-col :span="18"><view class="col-box col-box--alt">右侧内容 18</view></m-col>
+        </m-row>
+        <m-row :gutter="16">
+          <m-col :span="16"><view class="col-box">主内容 16</view></m-col>
+          <m-col :span="8"><view class="col-box col-box--alt">操作区 8</view></m-col>
         </m-row>
       </DemoBlock>
     </template>
@@ -536,6 +606,10 @@ onBeforeUnmount(() => {
 }
 
 .col-box {
+  &--tall {
+    min-height: 96rpx;
+  }
+
   padding: 20rpx 0;
   text-align: center;
   border-radius: var(--m-radius-small);

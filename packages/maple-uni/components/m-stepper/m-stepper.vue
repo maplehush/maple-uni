@@ -1,5 +1,14 @@
 <template>
-  <view :class="['m-stepper', { 'm-stepper--disabled': disabled }, customClass]" :style="mergedStyle">
+  <view
+    :class="[
+      'm-stepper',
+      `m-stepper--${variant}`,
+      `m-stepper--${size}`,
+      { 'm-stepper--disabled': disabled },
+      customClass,
+    ]"
+    :style="mergedStyle"
+  >
     <view
       :class="['m-stepper__btn', { 'm-stepper__btn--disabled': minusDisabled }]"
       :hover-class="minusDisabled ? 'none' : 'm-stepper__btn--hover'"
@@ -11,13 +20,13 @@
     <input
       class="m-stepper__input"
       type="digit"
-      :value="String(modelValue)"
+      :value="displayValue"
       :disabled="disabled || disableInput"
       @blur="onBlur"
     />
 
     <view
-      :class="['m-stepper__btn', { 'm-stepper__btn--disabled': plusDisabled }]"
+      :class="['m-stepper__btn', 'm-stepper__btn--plus', { 'm-stepper__btn--disabled': plusDisabled }]"
       :hover-class="plusDisabled ? 'none' : 'm-stepper__btn--hover'"
       @click="onStep(1)"
     >
@@ -47,6 +56,9 @@ export interface MStepperProps {
   min?: number;
   max?: number;
   step?: number;
+  decimalLength?: number;
+  variant?: 'default' | 'joined' | 'round';
+  size?: 'small' | 'medium' | 'large';
   disabled?: boolean;
   disableInput?: boolean;
   customClass?: string;
@@ -54,10 +66,13 @@ export interface MStepperProps {
 }
 
 const props = withDefaults(defineProps<MStepperProps>(), {
+  decimalLength: undefined,
   modelValue: 1,
   min: 0,
   max: 999,
   step: 1,
+  variant: 'default',
+  size: 'medium',
   disabled: false,
   disableInput: false,
   customClass: '',
@@ -73,8 +88,19 @@ const minusDisabled = computed(() => props.disabled || props.modelValue <= props
 const plusDisabled = computed(() => props.disabled || props.modelValue >= props.max);
 const mergedStyle = computed(() => styleToString(props.customStyle));
 
+const decimalLength = computed(() => {
+  const precision = props.decimalLength;
+  return precision !== undefined && Number.isFinite(precision)
+    ? Math.max(0, Math.min(15, Math.trunc(precision)))
+    : undefined;
+});
+const displayValue = computed(() =>
+  decimalLength.value === undefined ? String(props.modelValue) : props.modelValue.toFixed(decimalLength.value)
+);
+
 function clamp(val: number): number {
-  const fixed = Math.round(val * 1000) / 1000;
+  const factor = 10 ** (decimalLength.value ?? 3);
+  const fixed = Math.round(val * factor) / factor;
   return Math.min(props.max, Math.max(props.min, fixed));
 }
 
@@ -107,22 +133,55 @@ function onBlur(event: unknown) {
   display: inline-flex;
   align-items: center;
   gap: 8rpx;
+
+  --m-stepper-control-size: 56rpx;
+  --m-stepper-input-width: 76rpx;
+  --m-stepper-control-radius: var(--m-radius-small, 12rpx);
+
   vertical-align: middle;
+
+  &--small {
+    --m-stepper-control-size: 44rpx;
+    --m-stepper-input-width: 64rpx;
+  }
+
+  &--large {
+    --m-stepper-control-size: 68rpx;
+    --m-stepper-input-width: 88rpx;
+  }
+
+  &--joined {
+    --m-stepper-control-radius: 0;
+
+    gap: 0;
+    overflow: hidden;
+    border: 2rpx solid var(--m-stepper-border-color, var(--m-border-level-1-color));
+    border-radius: var(--m-radius-small, 12rpx);
+  }
+
+  &--round {
+    --m-stepper-control-radius: 999rpx;
+  }
 
   &--disabled {
     opacity: 0.5;
   }
 
   &__btn {
-    width: 56rpx;
-    height: 56rpx;
-    border-radius: var(--m-radius-small, 12rpx);
+    width: var(--m-stepper-control-size);
+    height: var(--m-stepper-control-size);
+    border-radius: var(--m-stepper-control-radius);
     background-color: var(--m-bg-color-secondarycontainer);
-    color: var(--m-text-color-primary);
+    color: var(--m-stepper-btn-color, var(--m-text-color-primary));
     display: flex;
     align-items: center;
     justify-content: center;
     transition: opacity var(--m-duration-fast, 160ms) ease;
+
+    &--plus {
+      background-color: var(--m-stepper-plus-bg, var(--m-bg-color-secondarycontainer));
+      color: var(--m-stepper-plus-color, var(--m-stepper-btn-color, var(--m-text-color-primary)));
+    }
 
     &--hover {
       opacity: 0.72;
@@ -135,14 +194,19 @@ function onBlur(event: unknown) {
   }
 
   &__input {
-    width: 76rpx;
-    height: 56rpx;
+    width: var(--m-stepper-input-width);
+    height: var(--m-stepper-control-size);
     text-align: center;
     font-size: var(--m-font-size-base, 28rpx);
     font-weight: 600;
     color: var(--m-text-color-primary);
     background-color: var(--m-bg-color-secondarycontainer);
-    border-radius: var(--m-radius-small, 12rpx);
+    border-radius: var(--m-stepper-control-radius);
   }
+}
+
+:host {
+  display: inline-flex;
+  vertical-align: middle;
 }
 </style>
