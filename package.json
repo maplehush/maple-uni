@@ -21,7 +21,9 @@
     "docs:dev": "pnpm docs:sync && pnpm --dir docs dev",
     "docs:build": "pnpm docs:sync && pnpm --dir docs build",
     "docs:preview": "pnpm --dir docs preview",
-    "docs:verify": "pnpm docs:sync && node docs/scripts/verify-docs.mjs --complete"
+    "docs:verify": "pnpm docs:sync && node docs/scripts/verify-docs.mjs --complete",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
     "@dcloudio/types": "^3.4.8",
@@ -39,7 +41,17 @@
     "stylelint-config-standard-scss": "^14.0.0",
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.22.0",
+    "vitest": "^2.1.9",
     "vue-eslint-parser": "^9.4.3",
     "vue-tsc": "^2.2.0"
+  },
+  "pnpm": {
+    "packageExtensions": {
+      "@dcloudio/uni-mp-vite@3.0.0-5030920261208003": {
+        "dependencies": {
+          "estree-walker": "2.0.2"
+        }
+      }
+    }
   }
 }
