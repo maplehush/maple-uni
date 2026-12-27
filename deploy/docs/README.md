@@ -1,6 +1,6 @@
 # maple-uni 文档站部署
 
-目标地址：`https://static.maplehush.cn/ui/uni/`。工作流已配置为 main 分支相关路径推送或手动触发；当前只准备项目文件，不操作服务器、不上传密钥、不触发线上发布。
+目标地址：`https://static.maplehush.cn/ui/uni/`。main 分支相关路径推送和默认手动触发仅执行文档检查与构建；只有手动触发并勾选 `deploy` 才连接服务器发布。当前只准备项目文件，不操作服务器、不上传密钥、不触发线上发布。
 
 ## 文件
 
@@ -55,7 +55,7 @@ include /etc/nginx/snippets/maple-uni-gzip.conf;
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-确认 Nginx、目录和 Secrets 均已就绪后，再推送 main 或手动运行 Actions。缺少必要 Secrets 时，发布脚本会在 SSH 连接前报错。此仓库配置不会自动安装或修改服务器 Nginx。
+确认 Nginx、目录和 Secrets 均已就绪后，在 Actions 中手动运行工作流并勾选 `deploy`。推送 main 不会发布，手动运行时该选项默认关闭。缺少必要 Secrets 时，发布脚本会在 SSH 连接前报错。此仓库配置不会自动安装或修改服务器 Nginx。
 
 ## 发布流程与缓存
 

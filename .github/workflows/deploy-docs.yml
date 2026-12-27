@@ -13,6 +13,12 @@ on:
       - 'deploy/docs/**'
       - '.github/workflows/deploy-docs.yml'
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: '发布到服务器（需先配置 Nginx、目录和 Secrets）'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -51,6 +57,7 @@ jobs:
           pnpm --dir docs typecheck
           pnpm docs:build
       - name: Atomic deploy via SSH, rsync and symlink swap
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == true }}
         env:
           DEPLOY_HOST: ${{ secrets.DOCS_DEPLOY_HOST }}
           DEPLOY_PORT: ${{ secrets.DOCS_DEPLOY_PORT }}
